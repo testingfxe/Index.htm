@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Trading Journal</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f8f9fa; padding: 20px; }
+        h1 { text-align: center; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        table, th, td { border: 1px solid #ccc; }
+        th, td { padding: 10px; text-align: center; }
+        input, button { padding: 8px; margin: 5px; }
+        button { cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>📓 My Trading Journal</h1>
+    <div>
+        <input type="date" id="date">
+        <input type="text" id="pair" placeholder="Pair / Symbol">
+        <input type="number" step="0.01" id="risk" placeholder="Risk %">
+        <input type="number" step="0.01" id="rr" placeholder="R:R">
+        <input type="text" id="result" placeholder="Win / Loss">
+        <button onclick="addTrade()">Add Trade</button>
+    </div>
+
+    <table id="journalTable">
+        <tr>
+            <th>Date</th>
+            <th>Pair</th>
+            <th>Risk %</th>
+            <th>R:R</th>
+            <th>Result</th>
+        </tr>
+    </table>
+
+    <script>
+        function addTrade() {
+            let date = document.getElementById("date").value;
+            let pair = document.getElementById("pair").value;
+            let risk = document.getElementById("risk").value;
+            let rr = document.getElementById("rr").value;
+            let result = document.getElementById("result").value;
+
+            if(date && pair && risk && rr && result) {
+                let table = document.getElementById("journalTable");
+                let row = table.insertRow();
+                row.insertCell(0).innerHTML = date;
+                row.insertCell(1).innerHTML = pair;
+                row.insertCell(2).innerHTML = risk + "%";
+                row.insertCell(3).innerHTML = rr;
+                row.insertCell(4).innerHTML = result;
+
+                saveData();
+            } else {
+                alert("Please fill all fields!");
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem("journalData", document.getElementById("journalTable").innerHTML);
+        }
+
+        window.onload = function() {
+            let saved = localStorage.getItem("journalData");
+            if(saved) {
+                document.getElementById("journalTable").innerHTML = saved;
+            }
+        }
+    </script>
+</body>
+</html>
